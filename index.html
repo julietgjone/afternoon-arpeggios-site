@@ -5,6 +5,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#D6D2D8">
 <title>Juliet Gjone</title>
 <meta name="description" content="The official website of Juliet Gjone. Norwegian/Australian film composer and singer/songwriter based in Hobart, Tasmania.">
 <meta property="og:title" content="Juliet Gjone">
@@ -13,48 +14,43 @@
 <meta property="og:url" content="https://julietgjone.com/">
 <meta property="og:image" content="https://julietgjone.com/portrait-color.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Luxurious+Script&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--red:#B80F0A}
-html{background:#D6D2D8}
-body{background:#D6D2D8;color:var(--red);font-family:"Work Sans",sans-serif;font-weight:300;min-height:100svh;display:flex;flex-direction:column;align-items:center}
+:root{--red:#B80F0A;--bg:#D6D2D8}
+html{min-height:100%;background:var(--bg) linear-gradient(180deg,#D9D5DB 0%,#D6D2D8 50%,#D1CDD4 100%)}
+body{color:var(--red);font-family:"Work Sans",sans-serif;font-weight:300;min-height:100svh;display:flex;flex-direction:column;align-items:center}
 a{color:inherit}
 
-/* top bar */
-.bar{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 1.75rem}
-.bar a{font-size:.68rem;font-weight:400;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color .25s}
-.bar a:hover{border-bottom-color:var(--red)}
-
 /* logo */
-.name{font-family:"Playfair Display",serif;font-style:italic;font-weight:500;font-size:clamp(2.4rem,9vw,3.4rem);letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:#B80F0A;text-align:center;margin:.5rem auto 2.25rem;line-height:1.1}
+.name{font-family:"Luxurious Script",cursive;font-weight:400;font-size:clamp(3.8rem,15vw,5.8rem);line-height:1.05;color:#B80F0A;text-align:center;margin:2rem auto 1.25rem}
 
-/* photo */
-.photo{display:block;width:auto;height:auto;max-width:82%;max-height:70svh;object-fit:cover}
+/* photo, edges feathered so it dissolves into the background */
+.photo{display:block;width:auto;height:auto;max-width:94%;max-height:78svh;object-fit:cover;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 84%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 84%,transparent 100%);
+  mask-composite:intersect}
 
-/* text + icons */
-.info{text-align:center;padding:2.25rem 1.5rem 3.5rem}
-.origin{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;opacity:.75;margin-bottom:.75rem}
-.roles{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:2.25rem}
+/* text, button, icons */
+.info{text-align:center;padding:1.25rem 1.5rem 3.5rem}
+.origin{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;opacity:.8;margin-bottom:.75rem}
+.roles{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:2rem}
 .roles span:not(:last-child)::after{content:"";display:inline-block;width:3px;height:3px;background:var(--red);border-radius:50%;margin:0 1rem;vertical-align:middle}
+.book-link{display:inline-block;border:1px solid var(--red);color:var(--red);padding:.95rem 2rem;font-size:.64rem;font-weight:400;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s;margin-bottom:2.25rem}
+.book-link:hover{background:var(--red);color:var(--bg)}
 .social{display:flex;justify-content:center;gap:1.75rem}
 .social a{display:flex;color:var(--red);transition:opacity .2s}
 .social a:hover{opacity:.6}
 .social svg{width:26px;height:26px}
 
 @media(max-width:600px){
-  .bar{padding:1.1rem 1.1rem}
-  .bar a{font-size:.6rem}
-  .photo{max-width:88%}
+  .name{font-family:"Luxurious Script",cursive;font-weight:400;font-size:clamp(3.8rem,15vw,5.8rem);line-height:1.05;color:#B80F0A;text-align:center;margin:2rem auto 1.25rem}
   .roles{font-size:.7rem}
 }
 </style>
 </head>
 <body>
-
-<div class="bar">
-  <a href="book.html">Book piano lessons</a>
-</div>
 
 <div class="name">Juliet</div>
 
@@ -63,6 +59,7 @@ a{color:inherit}
 <div class="info">
   <div class="origin">Norwegian/Australian</div>
   <div class="roles"><span>Film Composer</span><span>Singer/Songwriter</span></div>
+  <a href="book.html" class="book-link">Book piano lessons</a>
   <div class="social">
     <a href="https://instagram.com/julietgjone" target="_blank" rel="noopener" aria-label="Instagram">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
